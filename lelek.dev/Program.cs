@@ -12,7 +12,7 @@ if (!app.Environment.IsDevelopment()) {
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+app.UseHttpsRedirection(); // redirects http requests to http
 app.UseStaticFiles(); // todo why does this work
 app.UseRouting();
 
