@@ -1,29 +1,37 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>home</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
+<section class="hero">
+    <p class="eyebrow">$ cat welcome.txt</p>
+    <h1 id="greetings-visitor">greetings, visitor</h1>
+    <p class="lead">
+        :O you clicked on my website :3<br/>
+        This is where I write about software, tech and whatever I'm currently tinkering with.
+    </p>
+</section>
 
-<body>
+<hr class="divider"/>
 
+<section aria-labelledby="latest-posts">
+    <div class="section-heading">
+        <h2 id="latest-posts">/latest-posts</h2>
+        @if (Model.LatestPosts.Count > 0) {
+            <a asp-page="/Posts">all posts &rarr;</a>
+        }
+    </div>
 
-<div class="container">
-    <h1 id="greetings-visitor">greetings visitor</h1>
-    <p style="text-align: center">:O you clicked on my website :3
-        Nothing here rn wip</p>
-    
-    
-    
-</div>
-
-
-</body>
-</html>
+    @if (Model.LatestPosts.Count == 0) {
+        <div class="empty-state">
+            <p>&gt; nothing here yet - wip, check back soon.</p>
+        </div>
+    } else {
+        <div class="post-list">
+            @foreach (var post in Model.LatestPosts) {
+                <partial name="_PostCard" model="post"/>
+            }
+        </div>
+    }
+</section>

@@ -1,13 +1,15 @@
-﻿function changeTheme() {
-    const currentTheme = document.documentElement.getAttribute("data-theme");
+﻿// the initial theme is applied by an inline script in _Layout.cshtml (before first paint)
 
-    if (currentTheme === "white") {
-        document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-        document.documentElement.setAttribute("data-theme", "white");
-    }
+function toggleTheme() {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "light" ? "dark" : "light";
+
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
 }
 
-const themeToggleButton = document.getElementById("theme-toggle");
+document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
 
-themeToggleButton.addEventListener("click", changeTheme);
+if (window.lucide) {
+    lucide.createIcons();
+}

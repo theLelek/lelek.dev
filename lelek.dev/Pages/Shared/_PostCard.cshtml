@@ -1,0 +1,18 @@
+@model lelek.dev.Models.PostSummary
+
+<article class="post-card">
+    <div class="post-meta">
+        <time datetime="@Model.Date.ToString("yyyy-MM-dd")">@Model.Date.ToString("yyyy-MM-dd")</time>
+    </div>
+    <h3 class="post-title">
+        <a href="/posts/@Model.Slug">@Model.Title</a>
+    </h3>
+    <p class="post-description">@Model.Description</p>
+    @if (Model.Tags.Count > 0) {
+        <ul class="tag-list" aria-label="Tags">
+            @foreach (var tag in Model.Tags) {
+                <li class="tag">#@tag</li>
+            }
+        </ul>
+    }
+</article>

@@ -1,0 +1,24 @@
+@page
+@model PostsModel
+@{
+    ViewData["Title"] = "Posts";
+    ViewData["Description"] = "All blog posts on lelek.dev";
+}
+
+<section class="page-header">
+    <p class="eyebrow">$ ls -lt ./posts</p>
+    <h1>/posts</h1>
+    <p class="lead">Everything I've written so far, newest first.</p>
+</section>
+
+@if (Model.Posts.Count == 0) {
+    <div class="empty-state">
+        <p>&gt; no posts yet - the first one is in the works.</p>
+    </div>
+} else {
+    <div class="post-list">
+        @foreach (var post in Model.Posts) {
+            <partial name="_PostCard" model="post"/>
+        }
+    </div>
+}
