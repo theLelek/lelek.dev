@@ -465,6 +465,104 @@ code {
     margin-top: var(--space-5);
 }
 
+.prose ul, .prose ol {
+    margin: 0 0 var(--space-3);
+    padding-left: var(--space-4);
+}
+
+.prose li + li {
+    margin-top: var(--space-1);
+}
+
+/* task lists (- [x] ...) */
+.prose .contains-task-list {
+    list-style: none;
+    padding-left: var(--space-2);
+}
+
+.prose blockquote {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--link);
+    background: var(--background-2);
+    color: var(--text-muted);
+}
+
+.prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.prose pre {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-3);
+    overflow-x: auto;
+    background: var(--background-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    line-height: 1.5;
+}
+
+.prose pre code {
+    padding: 0;
+    background: none;
+    font-size: 0.9rem;
+}
+
+.prose table {
+    width: 100%;
+    margin: 0 0 var(--space-3);
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.prose th, .prose td {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+.prose th {
+    background: var(--background-2);
+}
+
+.prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.prose hr {
+    border: 0;
+    border-top: 1px dashed var(--border);
+    margin: var(--space-5) 0;
+}
+
+/* syntax highlighting (highlight.js tokens, Catppuccin colors) */
+:root, [data-theme="dark"] {
+    --code-keyword: #f38ba8;  /* red */
+    --code-string: #a6e3a1;   /* green */
+    --code-number: #fab387;   /* peach */
+    --code-function: #89b4fa; /* blue */
+    --code-type: #f9e2af;     /* yellow */
+    --code-comment: #6c7086;  /* overlay0 */
+}
+
+[data-theme="light"] {
+    --code-keyword: #d20f39;
+    --code-string: #40a02b;
+    --code-number: #fe640b;
+    --code-function: #1e66f5;
+    --code-type: #df8e1d;
+    --code-comment: #9ca0b0;
+}
+
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-meta { color: var(--code-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attr      { color: var(--code-string); }
+.hljs-number, .hljs-literal, .hljs-symbol                   { color: var(--code-number); }
+.hljs-title, .hljs-title.function_, .hljs-section           { color: var(--code-function); }
+.hljs-type, .hljs-title.class_, .hljs-variable              { color: var(--code-type); }
+.hljs-comment, .hljs-quote, .hljs-deletion                  { color: var(--code-comment); font-style: italic; }
+
 /* =========================
    FOOTER
    ========================= */

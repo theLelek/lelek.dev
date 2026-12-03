@@ -2,6 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddSingleton<lelek.dev.Services.PostService>(); // loads + renders Content/posts/*.md once
 
 var app = builder.Build();
 

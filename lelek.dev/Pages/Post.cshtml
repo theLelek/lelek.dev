@@ -1,0 +1,39 @@
+@page "/posts/{slug}"
+@model PostModel
+@{
+    var summary = Model.Post.Summary;
+    ViewData["Title"] = summary.Title;
+    ViewData["Description"] = summary.Description;
+}
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+}
+
+<article>
+    <header class="page-header">
+        <p class="post-meta">
+            <time datetime="@summary.Date.ToString("yyyy-MM-dd")">@summary.Date.ToString("yyyy-MM-dd")</time>
+        </p>
+        <h1>@summary.Title</h1>
+        @if (!string.IsNullOrEmpty(summary.Description)) {
+            <p class="lead">@summary.Description</p>
+        }
+        @if (summary.Tags.Count > 0) {
+            <ul class="tag-list" aria-label="Tags">
+                @foreach (var tag in summary.Tags) {
+                    <li class="tag">#@tag</li>
+                }
+            </ul>
+        }
+    </header>
+
+    @* the HTML comes from my own markdown files in Content/posts, so it is trusted *@
+    <div class="prose">
+        @Html.Raw(Model.Post.Html)
+    </div>
+
+    <hr class="divider"/>
+    <p><a asp-page="/Posts">&larr; all posts</a></p>
+</article>

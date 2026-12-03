@@ -6,4 +6,14 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+    <!-- blog posts: copied to build/publish output, and `dotnet watch` restarts when they change -->
+    <ItemGroup>
+        <None Update="Content\**\*.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        <Watch Include="Content\**\*.md" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="Markdig" Version="1.6.0" />
+      <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    </ItemGroup>
+
 </Project>
