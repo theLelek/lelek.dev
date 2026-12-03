@@ -9,7 +9,3 @@ function toggleTheme() {
 }
 
 document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-
-if (window.lucide) {
-    lucide.createIcons();
-}
