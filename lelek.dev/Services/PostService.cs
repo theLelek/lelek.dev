@@ -18,6 +18,9 @@ public class PostService {
 
     public IReadOnlyList<PostSummary> All { get; }
 
+    /// <summary>The /whoami page, loaded from Content/whoami.md (null if the file doesn't exist).</summary>
+    public Post? Whoami { get; }
+
     public PostService(IWebHostEnvironment env) {
         var pipeline = new MarkdownPipelineBuilder()
             .UseYamlFrontMatter()
@@ -43,6 +46,11 @@ public class PostService {
             .Select(post => post.Summary)
             .OrderByDescending(summary => summary.Date)
             .ToList();
+
+        var whoamiFile = Path.Combine(env.ContentRootPath, "Content", "whoami.md");
+        if (File.Exists(whoamiFile)) {
+            Whoami = Load(whoamiFile, pipeline, yaml).Post;
+        }
     }
 
     public Post? Get(string slug) => _postsBySlug.GetValueOrDefault(slug);

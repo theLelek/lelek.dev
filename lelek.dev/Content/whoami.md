@@ -14,7 +14,7 @@ even without any prior programming knowledge.
 Im also preparing for the Austrian Cyber Security Challenge (mainly doing reverse engineering).
 Though I havent qualified even once for the finals, even though this year will be my 3. attempt ._.
 
-I love tinkering with software eg: linux, nix (though I find nix so confusing...)
+I love tinkering with software eg: linux, nix (though I still find nix so confusing...)
 
 
 

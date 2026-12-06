@@ -13,8 +13,8 @@ if (!app.Environment.IsDevelopment()) {
     app.UseHsts();
 }
 
-app.UseHttpsRedirection(); // redirects http requests to httpsgt
-app.UseStaticFiles(); // todo why does this work
+app.UseHttpsRedirection(); // redirects http requests to https
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
